@@ -448,6 +448,7 @@ MonoBehaviour:
   - {fileID: 4517869511390750483, guid: 504dc51299df612498f414cdf31d298e, type: 3}
   - {fileID: 4517869511390750483, guid: 1eedda04836204e4381eb7e39431d0d8, type: 3}
   - {fileID: 4517869511390750483, guid: e7e0a57a1f2e9de4a8199cb858af0be0, type: 3}
+  ballPrefab: {fileID: 6122350553114746794, guid: 6cdb2b87c788f2748b2f28fe31550407, type: 3}
   curLevelNo: 1
 --- !u!1 &1183538291
 GameObject:
