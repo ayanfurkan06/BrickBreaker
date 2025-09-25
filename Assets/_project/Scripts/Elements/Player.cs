@@ -12,15 +12,11 @@ public class Player : MonoBehaviour
         transform.position = new Vector3(xPos, transform.position.y, 0);
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Ball"))
         {
-            print("top ile çarpýþma gerçekleþti");
-        }
-        if (collision.gameObject.CompareTag("Wall"))
-        {
-            print("duvar ile çarpýþma gerçekleþti");
+            collision.gameObject.SetActive(false);
         }
     }
 }
