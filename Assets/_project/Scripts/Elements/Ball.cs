@@ -16,4 +16,24 @@ public class Ball : MonoBehaviour
     {
         transform.position += _direction.normalized * speed * Time.fixedDeltaTime;
     }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Wall"))
+        {
+            Bounce(collision.contacts[0].normal);
+        }
+        if (collision.gameObject.CompareTag("Brick"))
+        {
+            Bounce(collision.contacts[0].normal);
+        }
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            Bounce(collision.contacts[0].normal);
+        }
+    }
+
+    void Bounce(Vector3 n)
+    {
+        _direction = Vector3.Reflect(_direction, n);
+    }
 }

@@ -21,7 +21,7 @@ public class LevelManager : MonoBehaviour
     private void CreateNewBall()
     {
         _curBall = Instantiate(ballPrefab);
-        _curBall.transform.position = new Vector3(0,-3.5f,0);
+        _curBall.transform.position = new Vector3(0,-3f,0);
         _curBall.StartBall(new Vector3(Random.Range(-1f, 1f), 1, 0));
     }
 
