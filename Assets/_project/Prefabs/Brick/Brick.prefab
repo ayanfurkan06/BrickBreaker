@@ -96,8 +96,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 828547355633548250}
-  - component: {fileID: 2023034133109794938}
   - component: {fileID: 3619003251198342900}
+  - component: {fileID: 2023034133109794938}
   m_Layer: 0
   m_Name: Brick
   m_TagString: Brick
@@ -121,19 +121,6 @@ Transform:
   - {fileID: 7184527254577889895}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2023034133109794938
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2991587800209543435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6a4613464bdaa04a9e5a5b2f6b9c595, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  startHealth: 1
 --- !u!61 &3619003251198342900
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -180,3 +167,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.22, y: 0.33}
   m_EdgeRadius: 0
+--- !u!114 &2023034133109794938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2991587800209543435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a4613464bdaa04a9e5a5b2f6b9c595, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startColor: {r: 1, g: 0, b: 0, a: 1}
+  sprite: {fileID: 728144868570606111}
+  startHealth: 3

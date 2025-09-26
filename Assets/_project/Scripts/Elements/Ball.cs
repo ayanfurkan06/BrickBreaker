@@ -25,6 +25,7 @@ public class Ball : MonoBehaviour
         if (collision.gameObject.CompareTag("Brick"))
         {
             Bounce(collision.contacts[0].normal);
+            collision.gameObject.GetComponent<Brick>().GetHit();
         }
         if (collision.gameObject.CompareTag("Player"))
         {
