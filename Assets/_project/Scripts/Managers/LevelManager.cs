@@ -37,6 +37,7 @@ public class LevelManager : MonoBehaviour
         var normalizedLevelNo = (curLevelNo-1) % levels.Count;
         _curLevel = Instantiate(levels[normalizedLevelNo]);
         _curLevel.transform.position = Vector3.zero;
+        _curLevel.StartLevel(this);
     }
     private void DeletePreviousLevel()
     {

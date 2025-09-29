@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Brick : MonoBehaviour
 {
+    private Level _level;
+
     public int startHealth;
     private int _currentHealth;
     private Color _stepValue;
@@ -12,8 +14,9 @@ public class Brick : MonoBehaviour
 
     public float colorStep;
 
-    private void Start()
+    public void StartBrick(Level level)
     {
+        _level = level;
         _currentHealth = startHealth;
         sprite.color = new Color(1, 1 - _currentHealth * colorStep, 1 - _currentHealth * colorStep, 1);
     }
@@ -43,4 +46,6 @@ public class Brick : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
+
+    
 }
