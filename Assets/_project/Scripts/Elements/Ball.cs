@@ -12,6 +12,11 @@ public class Ball : MonoBehaviour
         _direction = dir;
     }
 
+    public void SetBallDirection(Vector3 dir)
+    {
+        _direction = dir;
+    }
+
     private void FixedUpdate()
     {
         transform.position += _direction.normalized * speed * Time.fixedDeltaTime;

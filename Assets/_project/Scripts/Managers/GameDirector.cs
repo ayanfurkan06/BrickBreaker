@@ -7,6 +7,8 @@ public class GameDirector : MonoBehaviour
     public BrickManager brickManager;
     public Player player;
 
+    public UIManager uIManager;
+
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
@@ -23,6 +25,11 @@ public class GameDirector : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        uIManager.ShowMainMenu();
+    }
+
     private void LoadNextLevel()
     {
         levelManager.curLevelNo += 1;
@@ -35,12 +42,23 @@ public class GameDirector : MonoBehaviour
         RestartLevel();
     }
 
-    void RestartLevel()
+    public void RestartLevel()
     {
         print("Restart Level");
 
         levelManager.RestartLevelManager();
         brickManager.RestartBrickManager();
         player.RestartPlayer();
+    }
+
+    public void Win()
+    {
+        Invoke(nameof(LoadNextLevel), 1f);
+    }
+
+    public void Lose()
+    {
+        levelManager.SetBallDirection(Vector3.zero);
+        Invoke(nameof(RestartLevel), 1f);
     }
 }

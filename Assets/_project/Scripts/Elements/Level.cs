@@ -18,4 +18,13 @@ public class Level : MonoBehaviour
             brick.StartBrick(this);
         }
     }
+
+    public void BrickDestroyed(Brick brick)
+    {
+        _bricks.Remove(brick);
+        if (_bricks.Count == 0)
+        {
+            _levelManager.LevelCleard();
+        }
+    }
 }

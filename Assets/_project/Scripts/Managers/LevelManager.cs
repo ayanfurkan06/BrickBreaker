@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
+    public GameDirector gameDirector;
+
     public List<Level> levels;
     public Ball ballPrefab;
 
@@ -45,5 +47,16 @@ public class LevelManager : MonoBehaviour
         {
             Destroy(_curLevel.gameObject);
         }
+    }
+
+    public void LevelCleard()
+    {
+        _curBall.SetBallDirection(Vector3.zero);
+        gameDirector.Win();
+    }
+
+    public void SetBallDirection(Vector3 zero)
+    {
+        _curBall.SetBallDirection(Vector3.zero);
     }
 }
