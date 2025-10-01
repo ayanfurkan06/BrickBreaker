@@ -657,7 +657,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &440549155
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -674,7 +674,7 @@ MonoBehaviour:
   mainMenu: {fileID: 628626940}
   winUI: {fileID: 1544230803}
   loseUI: {fileID: 1707886747}
-  levelUI: {fileID: 0}
+  levelUI: {fileID: 339475414}
 --- !u!114 &440549156
 MonoBehaviour:
   m_ObjectHideFlags: 0
