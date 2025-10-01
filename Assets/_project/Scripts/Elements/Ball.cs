@@ -3,12 +3,16 @@ using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
+    private LevelManager _levelManager;
+    private FXManager _fxManager;
     public float speed;
 
     private Vector3 _direction;
 
-    public void StartBall(Vector3 dir)
+    public void StartBall(LevelManager levelManager, Vector3 dir)
     {
+        _levelManager = levelManager;
+        _fxManager = _levelManager.gameDirector.fXManager;
         _direction = dir;
     }
 
@@ -25,21 +29,22 @@ public class Ball : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Wall"))
         {
-            Bounce(collision.contacts[0].normal);
+            Bounce(collision.contacts[0].normal, collision.contacts[0].point);
         }
         if (collision.gameObject.CompareTag("Brick"))
         {
-            Bounce(collision.contacts[0].normal);
+            Bounce(collision.contacts[0].normal, collision.contacts[0].point);
             collision.gameObject.GetComponent<Brick>().GetHit();
         }
         if (collision.gameObject.CompareTag("Player"))
         {
-            Bounce(collision.contacts[0].normal);
+            Bounce(collision.contacts[0].normal, collision.contacts[0].point);
         }
     }
 
-    void Bounce(Vector3 n)
+    void Bounce(Vector3 n, Vector3 contactPos)
     {
         _direction = Vector3.Reflect(_direction, n);
+        _fxManager.PlayBallImpactPS(contactPos, n);
     }
 }
