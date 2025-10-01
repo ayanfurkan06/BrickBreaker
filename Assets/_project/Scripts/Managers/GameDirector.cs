@@ -27,10 +27,9 @@ public class GameDirector : MonoBehaviour
 
     private void Start()
     {
-        uIManager.ShowMainMenu();
+        uIManager.GameStarted();
     }
-
-    private void LoadNextLevel()
+    public void LoadNextLevel()
     {
         levelManager.curLevelNo += 1;
         RestartLevel();
@@ -53,7 +52,9 @@ public class GameDirector : MonoBehaviour
 
     public void Win()
     {
-        Invoke(nameof(LoadNextLevel), 1f);
+        levelManager.SetBallDirection(Vector3.zero);
+        levelManager.HideBall();
+        uIManager.LevelCompleted();
     }
 
     public void Lose()

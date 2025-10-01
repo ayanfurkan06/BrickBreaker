@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -58,5 +59,10 @@ public class LevelManager : MonoBehaviour
     public void SetBallDirection(Vector3 zero)
     {
         _curBall.SetBallDirection(Vector3.zero);
+    }
+
+    public void HideBall()
+    {
+        _curBall.transform.DOScale(0, .2f).SetEase(Ease.InBack);
     }
 }
