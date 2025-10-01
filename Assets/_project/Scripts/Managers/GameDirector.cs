@@ -4,7 +4,6 @@ using UnityEngine;
 public class GameDirector : MonoBehaviour
 {
     public LevelManager levelManager;
-    public BrickManager brickManager;
     public Player player;
 
     public UIManager uIManager;
@@ -43,11 +42,9 @@ public class GameDirector : MonoBehaviour
 
     public void RestartLevel()
     {
-        print("Restart Level");
-
         levelManager.RestartLevelManager();
-        brickManager.RestartBrickManager();
         player.RestartPlayer();
+        uIManager.ShowInGameUI(levelManager.curLevelNo);
     }
 
     public void Win()
@@ -60,6 +57,7 @@ public class GameDirector : MonoBehaviour
     public void Lose()
     {
         levelManager.SetBallDirection(Vector3.zero);
-        Invoke(nameof(RestartLevel), 1f);
+        levelManager.HideBall();
+        uIManager.LevelFailed();
     }
 }
