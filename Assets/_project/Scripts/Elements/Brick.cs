@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Brick : MonoBehaviour
 {
+    private AudioManager _audioManager;
     private Level _level;
 
     public int startHealth;
@@ -14,11 +15,12 @@ public class Brick : MonoBehaviour
 
     public float colorStep;
 
-    public void StartBrick(Level level)
+    public void StartBrick(Level level, LevelManager levelManager)
     {
         _level = level;
+        _audioManager = levelManager.gameDirector.audioManager;
         _currentHealth = startHealth;
-        sprite.color = new Color(1, 1 - _currentHealth * colorStep, 1 - _currentHealth * colorStep, 1);
+        sprite.color = new Color(1, 1 - _currentHealth * colorStep, 1 - _currentHealth * colorStep, 1);        
     }
 
     public void GetHit()
@@ -45,6 +47,7 @@ public class Brick : MonoBehaviour
     {
         gameObject.SetActive(false);
         _level.BrickDestroyed(this);
+        _audioManager.PlayExplodeAS();
     }
     private void OnDestroy()
     {

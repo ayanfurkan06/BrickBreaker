@@ -5,6 +5,7 @@ public class GameDirector : MonoBehaviour
 {
     public LevelManager levelManager;
     public FXManager fXManager;
+    public AudioManager audioManager;
     public Player player;
 
     public UIManager uIManager;
@@ -57,6 +58,7 @@ public class GameDirector : MonoBehaviour
 
     public void Lose()
     {
+        audioManager.PlayFailAS();
         levelManager.SetBallDirection(Vector3.zero);
         levelManager.HideBall();
         uIManager.LevelFailed();

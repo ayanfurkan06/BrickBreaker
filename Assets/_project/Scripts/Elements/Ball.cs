@@ -5,6 +5,7 @@ public class Ball : MonoBehaviour
 {
     private LevelManager _levelManager;
     private FXManager _fxManager;
+    private AudioManager _audioManager;
     public float speed;
 
     private Vector3 _direction;
@@ -13,6 +14,7 @@ public class Ball : MonoBehaviour
     {
         _levelManager = levelManager;
         _fxManager = _levelManager.gameDirector.fXManager;
+        _audioManager = levelManager.gameDirector.audioManager;
         _direction = dir;
     }
 
@@ -35,6 +37,7 @@ public class Ball : MonoBehaviour
         {
             Bounce(collision.contacts[0].normal, collision.contacts[0].point);
             collision.gameObject.GetComponent<Brick>().GetHit();
+            _audioManager.PlayPositiveAS();
         }
         if (collision.gameObject.CompareTag("Player"))
         {
@@ -46,5 +49,6 @@ public class Ball : MonoBehaviour
     {
         _direction = Vector3.Reflect(_direction, n);
         _fxManager.PlayBallImpactPS(contactPos, n);
+        _audioManager.PlayImpactAS();
     }
 }
