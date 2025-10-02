@@ -1,7 +1,9 @@
+using System;
 using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    public CoinManager coinManager;
     public void RestartPlayer()
     {
         transform.position = new Vector3(0, transform.position.y, 0);
@@ -18,5 +20,10 @@ public class Player : MonoBehaviour
         {
             collision.gameObject.SetActive(false);
         }
+    }
+
+    public void CoinCollected()
+    {
+        coinManager.CoinCollected();
     }
 }

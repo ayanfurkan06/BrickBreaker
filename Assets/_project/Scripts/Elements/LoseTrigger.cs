@@ -5,6 +5,13 @@ public class LoseTrigger : MonoBehaviour
     public GameDirector gameDirector;
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        gameDirector.Lose();
+        if (collision.gameObject.CompareTag("Ball"))
+        {
+            gameDirector.Lose();
+        }
+        if (collision.gameObject.CompareTag("Coin"))
+        {
+            Destroy(collision.gameObject);
+        }
     }
 }

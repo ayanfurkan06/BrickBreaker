@@ -6,6 +6,7 @@ public class GameDirector : MonoBehaviour
     public LevelManager levelManager;
     public FXManager fXManager;
     public AudioManager audioManager;
+    public CoinManager coinManager;
     public Player player;
 
     public UIManager uIManager;
@@ -47,6 +48,7 @@ public class GameDirector : MonoBehaviour
         levelManager.RestartLevelManager();
         player.RestartPlayer();
         uIManager.ShowInGameUI(levelManager.curLevelNo);
+        coinManager.StartCoinSpawnCoroutine();
     }
 
     public void Win()
@@ -54,6 +56,7 @@ public class GameDirector : MonoBehaviour
         levelManager.SetBallDirection(Vector3.zero);
         levelManager.HideBall();
         uIManager.LevelCompleted();
+        coinManager.StopCoinSpawnCoroutine();
     }
 
     public void Lose()
@@ -62,5 +65,6 @@ public class GameDirector : MonoBehaviour
         levelManager.SetBallDirection(Vector3.zero);
         levelManager.HideBall();
         uIManager.LevelFailed();
+        coinManager.StopCoinSpawnCoroutine();
     }
 }
