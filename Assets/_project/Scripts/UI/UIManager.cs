@@ -24,7 +24,7 @@ public class UIManager : MonoBehaviour
     {
         levelUI.Show(levelNo);
         coinUI.Show();
-        coinUI.UpdateCoinCount(0);
+        coinUI.UpdateCoinCount(gameDirector.coinManager.coinCount);
     }
 
     public void HideInGameUI()

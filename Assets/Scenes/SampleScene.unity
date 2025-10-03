@@ -997,6 +997,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   brickDestroyPS: {fileID: 7632453357068415717, guid: c91e880260be7604aadee152ac2d5ed4, type: 3}
   ballImpactPS: {fileID: 7632453357068415717, guid: dfca9e5824857334e9986b49b5ca0c64, type: 3}
+  coinCollectPS: {fileID: 7491728871827101358, guid: c58f11c8094880a459afa7fd4d59d392, type: 3}
 --- !u!1 &339475412
 GameObject:
   m_ObjectHideFlags: 0
@@ -4197,6 +4198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7564115bed873554790fc2fc7f4eb567, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fXManager: {fileID: 292172911}
   audioManager: {fileID: 1946527661}
   coinUI: {fileID: 758143431}
   coinCount: 0

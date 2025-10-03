@@ -30,7 +30,16 @@ public class GameDirector : MonoBehaviour
     private void Start()
     {
         uIManager.GameStarted();
+        LoadPersistanceData();
     }
+
+    private void LoadPersistanceData()
+    {
+        var levelNo = Math.Max(PlayerPrefs.GetInt("LevelNo"), 1);
+        levelManager.curLevelNo = levelNo;
+        coinManager.coinCount = PlayerPrefs.GetInt("CoinCount");
+    }
+
     public void LoadNextLevel()
     {
         levelManager.curLevelNo += 1;
@@ -53,6 +62,7 @@ public class GameDirector : MonoBehaviour
 
     public void Win()
     {
+        PlayerPrefs.SetInt("LevelNo", levelManager.curLevelNo + 1);
         levelManager.SetBallDirection(Vector3.zero);
         levelManager.HideBall();
         uIManager.LevelCompleted();

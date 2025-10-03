@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class CoinManager : MonoBehaviour
 {
+    public FXManager fXManager;
     public AudioManager audioManager;
     public CoinUI coinUI;
     public int coinCount;
@@ -44,10 +45,12 @@ public class CoinManager : MonoBehaviour
         newCoin.transform.DOScale(1, .2f).SetEase(Ease.OutBack);
     }
 
-    public void CoinCollected()
+    public void CoinCollected(Vector3 pos)
     {
         coinCount++;
         coinUI.UpdateCoinCount(coinCount);
         audioManager.PlayCoinCollectAS();
+        PlayerPrefs.SetInt("CoinCount", coinCount);
+        fXManager.PlayCoinCollectPS(pos);
     }
 }
