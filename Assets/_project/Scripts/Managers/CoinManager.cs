@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class CoinManager : MonoBehaviour
 {
+    public AudioManager audioManager;
+    public CoinUI coinUI;
     public int coinCount;
 
     public Coin coinPrefab;
@@ -45,5 +47,7 @@ public class CoinManager : MonoBehaviour
     public void CoinCollected()
     {
         coinCount++;
+        coinUI.UpdateCoinCount(coinCount);
+        audioManager.PlayCoinCollectAS();
     }
 }
