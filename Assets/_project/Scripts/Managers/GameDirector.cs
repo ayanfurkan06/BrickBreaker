@@ -54,6 +54,7 @@ public class GameDirector : MonoBehaviour
 
     public void RestartLevel()
     {
+        coinManager.StopCoinSpawnCoroutine();
         levelManager.RestartLevelManager();
         player.RestartPlayer();
         uIManager.ShowInGameUI(levelManager.curLevelNo);
