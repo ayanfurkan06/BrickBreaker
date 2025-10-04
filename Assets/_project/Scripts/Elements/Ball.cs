@@ -16,6 +16,10 @@ public class Ball : MonoBehaviour
         _fxManager = _levelManager.gameDirector.fXManager;
         _audioManager = levelManager.gameDirector.audioManager;
         _direction = dir;
+        if (_levelManager.curLevelNo > 35)
+        {
+            speed++;
+        }
     }
 
     public void SetBallDirection(Vector3 dir)

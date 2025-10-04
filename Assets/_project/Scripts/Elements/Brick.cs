@@ -17,6 +17,14 @@ public class Brick : MonoBehaviour
 
     public void StartBrick(Level level, LevelManager levelManager)
     {
+        if (levelManager.curLevelNo > 20 && levelManager.curLevelNo < 31)
+        {
+            startHealth += 1;
+        }
+        else if (levelManager.curLevelNo > 30)
+        {
+            startHealth += 2;
+        }
         _level = level;
         _audioManager = levelManager.gameDirector.audioManager;
         _currentHealth = startHealth;

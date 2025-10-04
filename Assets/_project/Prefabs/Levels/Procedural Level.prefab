@@ -45,3 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   brickPrefab: {fileID: 2023034133109794938, guid: 4bc35b21137ddac46ae8fc65e52f8637, type: 3}
+  tilePrefab: {fileID: 7567599216146828796, guid: c8f2a064cb1b74445a4647d3fe7082df, type: 3}
