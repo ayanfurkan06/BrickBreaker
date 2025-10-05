@@ -6,6 +6,7 @@ public class Brick : MonoBehaviour
 {
     private AudioManager _audioManager;
     private Level _level;
+    private IncrementalManager _incrementalManager;
 
     public int startHealth;
     private int _currentHealth;
@@ -27,15 +28,17 @@ public class Brick : MonoBehaviour
         }
         _level = level;
         _audioManager = levelManager.gameDirector.audioManager;
+        _incrementalManager = levelManager.gameDirector.incrementalManager;
         _currentHealth = startHealth;
         sprite.color = new Color(1, 1 - _currentHealth * colorStep, 1 - _currentHealth * colorStep, 1);        
     }
 
     public void GetHit()
     {
-        _currentHealth--;
+        var totalDamage = 1 + _incrementalManager.GetDamageUpgradeCount();
+        _currentHealth -= totalDamage;
         PlayVisualFX();
-        if (_currentHealth == 0)
+        if (_currentHealth <= 0)
         {
             DestroyBrick();
         }

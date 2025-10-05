@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameDirector : MonoBehaviour
 {
     public LevelManager levelManager;
+    public IncrementalManager incrementalManager;
     public FXManager fXManager;
     public AudioManager audioManager;
     public CoinManager coinManager;
@@ -29,8 +30,8 @@ public class GameDirector : MonoBehaviour
 
     private void Start()
     {
-        uIManager.GameStarted();
         LoadPersistanceData();
+        uIManager.GameStarted();        
     }
 
     private void LoadPersistanceData()
@@ -38,6 +39,7 @@ public class GameDirector : MonoBehaviour
         var levelNo = Math.Max(PlayerPrefs.GetInt("LevelNo"), 1);
         levelManager.curLevelNo = levelNo;
         coinManager.coinCount = PlayerPrefs.GetInt("CoinCount");
+        incrementalManager.LoadPersistanceData();
     }
 
     public void LoadNextLevel()

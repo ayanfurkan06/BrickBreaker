@@ -13,6 +13,24 @@ public class CoinManager : MonoBehaviour
 
     private Coroutine _coinSpawnCoroutine;
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            for (global::System.Int32 i = 0; i < 100; i++)
+            {
+                CoinCollected(Vector3.zero);
+            }
+        }
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            for (global::System.Int32 i = 0; i < 100; i++)
+            {
+                SpendCoins(100);
+            }
+        }
+
+    }
     public void StartCoinSpawnCoroutine()
     {
         _coinSpawnCoroutine = StartCoroutine(CoinSpawnCoroutine());
@@ -52,5 +70,12 @@ public class CoinManager : MonoBehaviour
         audioManager.PlayCoinCollectAS();
         PlayerPrefs.SetInt("CoinCount", coinCount);
         fXManager.PlayCoinCollectPS(pos);
+    }
+
+    public void SpendCoins(int spendAmount)
+    {
+        coinCount -= spendAmount;
+        coinUI.UpdateCoinCount(coinCount);
+        PlayerPrefs.SetInt("CoinCount", coinCount);
     }
 }
