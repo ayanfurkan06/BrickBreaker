@@ -147,7 +147,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Brick Breaker - Ball_0: -8509713374021098393
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
