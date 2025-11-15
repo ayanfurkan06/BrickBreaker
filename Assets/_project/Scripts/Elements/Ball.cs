@@ -10,6 +10,8 @@ public class Ball : MonoBehaviour
 
     private Vector3 _direction;
 
+    public float playerCollXOffsetMultiplier;
+
     public void StartBall(LevelManager levelManager, Vector3 dir)
     {
         _levelManager = levelManager;
@@ -45,13 +47,21 @@ public class Ball : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Player"))
         {
-            Bounce(collision.contacts[0].normal, collision.contacts[0].point);
+            var offset = (transform.position - collision.transform.position).x * playerCollXOffsetMultiplier;
+            Bounce(collision.contacts[0].normal, collision.contacts[0].point, offset);
         }
     }
 
-    void Bounce(Vector3 n, Vector3 contactPos)
+    void Bounce(Vector3 n, Vector3 contactPos, float offset = 0f)
     {
-        _direction = Vector3.Reflect(_direction, n);
+        var newDir = Vector3.Reflect(_direction, n);
+        if (offset != 0)
+        {
+            newDir.x = offset;
+        }
+
+        _direction = newDir;
+
         if (_direction.y < .1f && _direction.y > 0)
         {
             _direction.y = .1f;
