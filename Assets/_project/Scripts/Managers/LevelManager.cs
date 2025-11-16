@@ -12,28 +12,32 @@ public class LevelManager : MonoBehaviour
     public int curLevelNo;
 
     private Level _curLevel;
-    private Ball _curBall;
+
+    private List<Ball> _activeBalls = new List<Ball>();
+
     public void RestartLevelManager()
     {
         DeletePreviousLevel();
         CreateNewLevel();
-        DeletePreviousBall();
-        CreateNewBall();
+        DeletePreviousBalls();
+        CreateNewBall(new Vector3(0,-3,0));
     }
 
-    private void CreateNewBall()
+    private void CreateNewBall(Vector3 pos)
     {
-        _curBall = Instantiate(ballPrefab);
-        _curBall.transform.position = new Vector3(0,-3f,0);
-        _curBall.StartBall(this, new Vector3(Random.Range(-1f, 1f), 1, 0));
+        var newBall = Instantiate(ballPrefab);
+        newBall.transform.position = pos;
+        newBall.StartBall(this, new Vector3(Random.Range(-1f, 1f), 1, 0));
+        _activeBalls.Add(newBall);
     }
 
-    private void DeletePreviousBall()
+    private void DeletePreviousBalls()
     {
-        if (_curBall != null)
+        foreach (var b in _activeBalls)
         {
-            Destroy(_curBall.gameObject);
+            Destroy(b.gameObject);
         }
+        _activeBalls.Clear();
     }
     private void CreateNewLevel()
     {
@@ -52,17 +56,41 @@ public class LevelManager : MonoBehaviour
 
     public void LevelCleard()
     {
-        _curBall.SetBallDirection(Vector3.zero);
+        foreach (var b in _activeBalls)
+        {
+            b.SetBallDirection(Vector3.zero);
+        }
         gameDirector.Win();
     }
 
-    public void SetBallDirection(Vector3 zero)
+    public void SetBallsDirection(Vector3 zero)
     {
-        _curBall.SetBallDirection(Vector3.zero);
+        foreach (var b in _activeBalls)
+        {
+            b.SetBallDirection(Vector3.zero);
+        }
     }
 
-    public void HideBall()
+    public void HideBalls()
     {
-        _curBall.transform.DOScale(0, .2f).SetEase(Ease.InBack);
+        foreach (var b in _activeBalls)
+        {
+            b.transform.DOScale(0, .2f).SetEase(Ease.InBack).OnComplete(()=>Destroy(b.gameObject));
+        }
+        _activeBalls.Clear();
+    }
+
+    public void PowerUpCollected(Vector3 pos)
+    {
+        CreateNewBall(pos);
+    }
+
+    public void BallDestroyed(Ball ball)
+    {
+        _activeBalls.Remove(ball);
+        if (_activeBalls.Count <= 0)
+        {
+            gameDirector.Lose();
+        }
     }
 }

@@ -1,5 +1,6 @@
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CoinManager : MonoBehaviour
@@ -13,24 +14,22 @@ public class CoinManager : MonoBehaviour
 
     private Coroutine _coinSpawnCoroutine;
 
+    private List<Coin> activeCoins = new List<Coin>();
+
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.M))
         {
             for (global::System.Int32 i = 0; i < 100; i++)
             {
-                CoinCollected(Vector3.zero);
+                coinCount++;
+                coinUI.UpdateCoinCount(coinCount);
+                audioManager.PlayCoinCollectAS();
+                PlayerPrefs.SetInt("CoinCount", coinCount);
             }
         }
-        if (Input.GetKeyDown(KeyCode.O))
-        {
-            for (global::System.Int32 i = 0; i < 100; i++)
-            {
-                SpendCoins(100);
-            }
-        }
-
     }
+
     public void StartCoinSpawnCoroutine()
     {
         _coinSpawnCoroutine = StartCoroutine(CoinSpawnCoroutine());
@@ -61,15 +60,17 @@ public class CoinManager : MonoBehaviour
         newCoin.transform.position = pos;
         newCoin.transform.localScale = Vector3.zero;
         newCoin.transform.DOScale(1, .2f).SetEase(Ease.OutBack);
+        activeCoins.Add(newCoin);
     }
 
-    public void CoinCollected(Vector3 pos)
+    public void CoinCollected(Coin coin)
     {
         coinCount++;
         coinUI.UpdateCoinCount(coinCount);
         audioManager.PlayCoinCollectAS();
         PlayerPrefs.SetInt("CoinCount", coinCount);
-        fXManager.PlayCoinCollectPS(pos);
+        fXManager.PlayCoinCollectPS(coin.transform.position);
+        activeCoins.Remove(coin);
     }
 
     public void SpendCoins(int spendAmount)
@@ -77,5 +78,24 @@ public class CoinManager : MonoBehaviour
         coinCount -= spendAmount;
         coinUI.UpdateCoinCount(coinCount);
         PlayerPrefs.SetInt("CoinCount", coinCount);
+    }
+
+    public void DestroyActiveCoins()
+    {
+        foreach (var c in activeCoins)
+        {
+            Destroy(c.gameObject);
+        }
+        activeCoins.Clear();
+    }
+
+    public void CoinDestroyed(Coin coin)
+    {
+        activeCoins.Remove(coin);
+    }
+
+    public void ResetCoinCount()
+    {
+        coinCount = 0;
     }
 }

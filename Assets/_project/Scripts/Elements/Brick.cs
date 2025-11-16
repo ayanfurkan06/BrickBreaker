@@ -20,7 +20,8 @@ public class Brick : MonoBehaviour
 
     public void StartBrick(Level level, LevelManager levelManager)
     {
-        startHealth = Random.Range(2, 6);
+        //startHealth = Random.Range(2, 6);
+        startHealth = 1;
 
         var bonusHealth = levelManager.curLevelNo / 5;
 

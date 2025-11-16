@@ -88,6 +88,10 @@ public class Level : MonoBehaviour
             {
                 _levelManager.gameDirector.coinManager.CreateCoinAtPosition(brick.transform.position);
             }
+            else
+            {
+                _levelManager.gameDirector.powerUpManager.SpawnPowerUp(brick.transform.position);
+            }
         }
     }
 }

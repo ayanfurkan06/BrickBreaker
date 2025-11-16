@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    public PowerUpManager powerUpManager;
     public CoinManager coinManager;
     public void RestartPlayer()
     {
@@ -14,8 +15,13 @@ public class Player : MonoBehaviour
         transform.position = new Vector3(xPos, transform.position.y, 0);
     }
 
-    public void CoinCollected(Vector3 pos)
+    public void CoinCollected(Coin coin)
     {
-        coinManager.CoinCollected(pos);
+        coinManager.CoinCollected(coin);
+    }
+
+    public void PowerUpCollected(PowerUp powerUp)
+    {
+        powerUpManager.PowerUpCollected(powerUp);
     }
 }
