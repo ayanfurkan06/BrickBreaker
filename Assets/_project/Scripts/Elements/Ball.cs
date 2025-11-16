@@ -12,6 +12,13 @@ public class Ball : MonoBehaviour
 
     public float playerCollXOffsetMultiplier;
 
+    private Rigidbody2D _rb;
+
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+    }
+
     public void StartBall(LevelManager levelManager, Vector3 dir)
     {
         _levelManager = levelManager;
@@ -31,7 +38,8 @@ public class Ball : MonoBehaviour
 
     private void FixedUpdate()
     {
-        transform.position += _direction.normalized * speed * Time.fixedDeltaTime;
+        _rb.linearVelocity = _direction.normalized * speed;
+        //transform.position += _direction.normalized * speed * Time.fixedDeltaTime;
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -52,6 +60,26 @@ public class Ball : MonoBehaviour
         }
     }
 
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (!collision.gameObject.CompareTag("Player"))
+        {
+            if ((collision.contacts[0].point.x < transform.position.x && _direction.x < 0) 
+                || (collision.contacts[0].point.x > transform.position.x && _direction.x > 0))
+            {
+                _direction.x *= -1;
+            }
+        }
+
+        if ((collision.contacts[0].point.y < transform.position.y && _direction.y < 0)
+                || (collision.contacts[0].point.y > transform.position.y && _direction.y > 0))
+        {
+            _direction.y *= -1;
+        }
+    }
+
+    
+
     void Bounce(Vector3 n, Vector3 contactPos, Color color, float offset = 0f)
     {
         var newDir = Vector3.Reflect(_direction, n);
@@ -62,13 +90,13 @@ public class Ball : MonoBehaviour
 
         _direction = newDir;
 
-        if (_direction.y < .15f && _direction.y > 0)
+        if (_direction.y < .2f && _direction.y > 0)
         {
-            _direction.y = .15f;
+            _direction.y = .2f;
         }
-        else if (_direction.y > -.15f && _direction.y < 0)
+        else if (_direction.y > -.2f && _direction.y < 0)
         {
-            _direction.y = -.15f;
+            _direction.y = -.2f;
         }
         _fxManager.PlayBallImpactPS(contactPos, n, color);
         _audioManager.PlayImpactAS();
