@@ -84,11 +84,12 @@ public class Level : MonoBehaviour
         }
         else
         {
-            if (Random.value < .5f)
+            var randomValue = Random.value;
+            if (randomValue < .5f)
             {
                 _levelManager.gameDirector.coinManager.CreateCoinAtPosition(brick.transform.position);
             }
-            else
+            else if (randomValue < .6f)
             {
                 _levelManager.gameDirector.powerUpManager.SpawnPowerUp(brick.transform.position);
             }
