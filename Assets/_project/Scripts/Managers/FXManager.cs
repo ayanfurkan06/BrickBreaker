@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class FXManager : MonoBehaviour
@@ -9,6 +10,9 @@ public class FXManager : MonoBehaviour
 
     public float cameraShakeMagnitude;
     public float cameraShakeDuration;
+
+    public SpriteRenderer bgSR;
+    public List<Sprite> bgSprites;
 
     public void PlayBrickDestroyedFX(Vector3 pos)
     {
@@ -32,5 +36,17 @@ public class FXManager : MonoBehaviour
         var newPS = Instantiate(coinCollectPS);
         newPS.transform.position = pos;
         newPS.Play();
+    }
+
+    public void ChangeBGImage(int levelNo)
+    {
+        bgSR.sprite = bgSprites[(levelNo - 1) % bgSprites.Count];
+
+        var state = Random.state;
+        Random.InitState(levelNo);
+
+        bgSR.color = new Color(Random.Range(.2f,.7f), Random.Range(.1f, .2f), Random.Range(.5f, .8f));
+
+        Random.state = state;
     }
 }
