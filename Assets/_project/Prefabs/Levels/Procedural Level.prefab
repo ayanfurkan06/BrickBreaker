@@ -44,5 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f5621c1eb05b4e4289b7de931d97d6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  brickPrefab: {fileID: 2023034133109794938, guid: 4bc35b21137ddac46ae8fc65e52f8637, type: 3}
+  basicBrickPrefab: {fileID: 2023034133109794938, guid: 4bc35b21137ddac46ae8fc65e52f8637, type: 3}
+  indestructableBrickPrefab: {fileID: 2023034133109794938, guid: 13efdc61046c2904da364dc474a83962, type: 3}
+  toughBrickPrefab: {fileID: 2023034133109794938, guid: 65c865db051279e44bc8b0b1ff477ef8, type: 3}
   tilePrefab: {fileID: 7567599216146828796, guid: c8f2a064cb1b74445a4647d3fe7082df, type: 3}

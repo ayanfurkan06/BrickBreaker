@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class Level : MonoBehaviour
 {
-    public Brick brickPrefab;
+    public Brick basicBrickPrefab;
+    public Brick indestructableBrickPrefab;
+    public Brick toughBrickPrefab;
 
     private List<Brick> _bricks = new List<Brick>();
 
@@ -57,10 +59,28 @@ public class Level : MonoBehaviour
         Random.InitState(_levelManager.curLevelNo);
         for (int i = 0; i < brickCount; i++)
         {
-            var newBrick = Instantiate(brickPrefab, transform);
+            var brickPrefab = basicBrickPrefab;
+
+            var randomValue = Random.value;
+
+            if (i > 0 && randomValue < .15f)
+            {
+                brickPrefab = indestructableBrickPrefab;
+            }
+            else if (i > 0 && randomValue < .25f)
+            {
+                brickPrefab = toughBrickPrefab;
+            }
+
+                var newBrick = Instantiate(brickPrefab, transform);
             var xPosRandomizer = Random.Range(-1, 2);
             newBrick.transform.localPosition = SelectFromAvailableTiles();
-            _bricks.Add(newBrick);
+
+            if (brickPrefab != indestructableBrickPrefab)
+            {
+                _bricks.Add(newBrick);
+            }
+
             newBrick.StartBrick(this, _levelManager);
         }
         Random.state = state;
@@ -94,5 +114,10 @@ public class Level : MonoBehaviour
                 _levelManager.gameDirector.powerUpManager.SpawnPowerUp(brick.transform.position);
             }
         }
+    }
+
+    public void ToughBrickGotHit(Vector3 pos)
+    {
+        _levelManager.gameDirector.powerUpManager.SpawnPowerUp(pos);
     }
 }
