@@ -720,6 +720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: def07dd2acec36744a6bdbbc6473ede2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  clickToMove: 0
 --- !u!61 &129910904
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1180,9 +1181,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71b535db504a0054da0a77f779bf5760, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cameraShake: {fileID: 519420033}
   brickDestroyPS: {fileID: 7632453357068415717, guid: c91e880260be7604aadee152ac2d5ed4, type: 3}
   ballImpactPS: {fileID: 7632453357068415717, guid: dfca9e5824857334e9986b49b5ca0c64, type: 3}
   coinCollectPS: {fileID: 7491728871827101358, guid: c58f11c8094880a459afa7fd4d59d392, type: 3}
+  cameraShakeMagnitude: 0.1
+  cameraShakeDuration: 1
 --- !u!1 &304060767
 GameObject:
   m_ObjectHideFlags: 0
@@ -1772,6 +1776,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1897,6 +1902,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943a54e8c76da09408cdb4a07c5c116c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
 --- !u!1 &569377029
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
+    public bool clickToMove;
     private Player _player;
 
     private void Start()
@@ -11,17 +12,24 @@ public class PlayerInput : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (clickToMove)
         {
-            DragStarted();
+            if (Input.GetMouseButtonDown(0))
+            {
+                DragStarted();
+            }
+            if (Input.GetMouseButton(0))
+            {
+                Dragged();
+            }
+            if (Input.GetMouseButtonUp(0))
+            {
+                DragStopped();
+            }
         }
-        if (Input.GetMouseButton(0))
+        else
         {
             Dragged();
-        }
-        if (Input.GetMouseButtonUp(0))
-        {
-            DragStopped();
         }
     }
 
@@ -40,5 +48,4 @@ public class PlayerInput : MonoBehaviour
     {
 
     }
-
 }

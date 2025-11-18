@@ -57,6 +57,9 @@ public class Level : MonoBehaviour
     {
         var state = Random.state;
         Random.InitState(_levelManager.curLevelNo);
+
+        var didSpawnTough = false;
+
         for (int i = 0; i < brickCount; i++)
         {
             var brickPrefab = basicBrickPrefab;
@@ -67,9 +70,10 @@ public class Level : MonoBehaviour
             {
                 brickPrefab = indestructableBrickPrefab;
             }
-            else if (i > 0 && randomValue < .25f)
+            else if (!didSpawnTough && i > 0 && randomValue < .25f)
             {
                 brickPrefab = toughBrickPrefab;
+                didSpawnTough = true;
             }
 
                 var newBrick = Instantiate(brickPrefab, transform);
@@ -96,7 +100,7 @@ public class Level : MonoBehaviour
     public void BrickDestroyed(Brick brick)
     {
         _bricks.Remove(brick);
-        _fxManager.PlayBrickDestroyedParticles(brick.transform.position);
+        _fxManager.PlayBrickDestroyedFX(brick.transform.position);
         
         if (_bricks.Count == 0)
         {
