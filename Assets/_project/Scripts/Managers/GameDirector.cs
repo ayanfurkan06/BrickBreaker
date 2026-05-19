@@ -13,7 +13,7 @@ public class GameDirector : MonoBehaviour
 
     public UIManager uIManager;
 
-    private void Update()
+   /* private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
         {
@@ -27,7 +27,7 @@ public class GameDirector : MonoBehaviour
         {
             LoadPreviousLevel();
         }
-    }
+    }*/
 
     private void Start()
     {
@@ -75,7 +75,7 @@ public class GameDirector : MonoBehaviour
         coinManager.StopCoinSpawnCoroutine();
         coinManager.DestroyActiveCoins();
         powerUpManager.DestroyActivePowerUps();
-        audioManager.StopMusic();
+        //audioManager.StopMusic();
     }
 
     public void Lose()
@@ -87,6 +87,6 @@ public class GameDirector : MonoBehaviour
         coinManager.StopCoinSpawnCoroutine();
         coinManager.DestroyActiveCoins();
         powerUpManager.DestroyActivePowerUps();
-        audioManager.StopMusic();
+        //audioManager.StopMusic();
     }
 }

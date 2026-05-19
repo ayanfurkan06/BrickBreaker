@@ -12,6 +12,17 @@ public class LevelUI : MonoBehaviour
     {
         _canvasGroup = GetComponent<CanvasGroup>();
     }
+
+    // Oyun ilk açýldýðýnda hafýzadaki güncel seviyeyi ekrana basar
+    private void Start()
+    {
+        // GameDirector'daki anahtarýnýn aynýsýný ("LevelNo") kullandýk.
+        // Eðer hafýzada kayýt yoksa, varsayýlan olarak 1. seviyeyi getirir.
+        int savedLevel = PlayerPrefs.GetInt("LevelNo", 1);
+
+        levelTMP.text = "LEVEL " + savedLevel;
+    }
+
     public void Show(int levelNo)
     {
         gameObject.SetActive(true);

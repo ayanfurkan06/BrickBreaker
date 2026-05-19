@@ -16,7 +16,7 @@ public class UIManager : MonoBehaviour
     public void GameStarted()
     {
         coinUI.UpdateCoinCount(gameDirector.coinManager.coinCount);
-        incrementalUI.Hide();
+        //incrementalUI.Hide();
         mainMenu.Show();
         winUI.Hide();
         loseUI.Hide();
@@ -33,7 +33,7 @@ public class UIManager : MonoBehaviour
 
     public void HideInGameUI()
     {
-        levelUI.Hide();
+        //levelUI.Hide();
     }
 
     public void PlayGameButtonPressed()

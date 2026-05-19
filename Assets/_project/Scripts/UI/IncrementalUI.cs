@@ -40,15 +40,12 @@ public class IncrementalUI : MonoBehaviour
     {
         var cost = incrementalManager.GetDamageUpgradeCost();
         var coinCount = coinManager.coinCount;
-        if (coinCount >= cost)
-        {
-            upgradeDamageButton.interactable = true;
-        }
-        else
-        {
-            upgradeDamageButton.interactable = false;
-        }
+
+        // BUTONU ASLA KAPATMIYORUZ (interactable = false yapmýyoruz)
+        // Böylece rengi hep parlak kalacak ve para yetmese de týklanýp ses çýkarabilecek.
+        upgradeDamageButton.interactable = true;
+
         damageCostTMP.text = cost.ToString();
-        curDamageLevelTMP.text = "DAMAGE LEVEL " +  incrementalManager.GetDamageUpgradeCount().ToString();
+        curDamageLevelTMP.text = "DAMAGE LEVEL " + incrementalManager.GetDamageUpgradeCount().ToString();
     }
 }

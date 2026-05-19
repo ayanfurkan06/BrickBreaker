@@ -16,7 +16,7 @@ public class CoinManager : MonoBehaviour
 
     private List<Coin> activeCoins = new List<Coin>();
 
-    private void Update()
+    /*private void Update()
     {
         if (Input.GetKeyDown(KeyCode.M))
         {
@@ -28,7 +28,7 @@ public class CoinManager : MonoBehaviour
                 PlayerPrefs.SetInt("CoinCount", coinCount);
             }
         }
-    }
+    }*/
 
     public void StartCoinSpawnCoroutine()
     {

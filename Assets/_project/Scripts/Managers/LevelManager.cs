@@ -56,11 +56,16 @@ public class LevelManager : MonoBehaviour
 
     public void LevelCleard()
     {
-        foreach (var b in _activeBalls)
-        {
-            b.SetBallDirection(Vector3.zero);
-        }
+        // Eski hatalý döngüyü temizledik, gameDirector'a kazanma emrini veriyoruz
         gameDirector.Win();
+
+        // Bölüm kazanýldýðýnda coþkulu zafer sesini tetikliyoruz
+        // 'FindObjectOfType' yerine 'FindFirstObjectByType' yazýyoruz
+        var audioManager = FindFirstObjectByType<AudioManager>();
+        if (audioManager != null && audioManager.levelWinAS != null)
+        {
+            audioManager.levelWinAS.Play();
+        }
     }
 
     public void SetBallsDirection(Vector3 zero)
