@@ -14,13 +14,25 @@ public class LevelManager : MonoBehaviour
     private Level _curLevel;
 
     private List<Ball> _activeBalls = new List<Ball>();
+    
+    [Header("Dinamik Duvar AyarlarÄ±")]
+    public Transform leftWall;
+    public Transform rightWall;
+    public Transform topWall;
+    public float wallThickness = 1f; // DuvarlarÄ±n kalÄ±nlÄ±ÄŸÄ±
 
+    
+    private void Start()
+    {
+        AdjustWallsToScreen();
+    }
     public void RestartLevelManager()
     {
         DeletePreviousLevel();
         CreateNewLevel();
         DeletePreviousBalls();
         CreateNewBall(new Vector3(0,-3,0));
+        AdjustWallsToScreen();
     }
 
     private void CreateNewBall(Vector3 pos)
@@ -31,6 +43,25 @@ public class LevelManager : MonoBehaviour
         _activeBalls.Add(newBall);
     }
 
+    public void AdjustWallsToScreen()
+    {
+        // KameranÄ±n boyutlarÄ±nÄ± hesapla
+        float camHeight = Camera.main.orthographicSize;
+        float camWidth = camHeight * Camera.main.aspect;
+
+        // Sol duvarÄ± ekranÄ±n tam sol kenarÄ±na daya
+        if (leftWall != null)
+            leftWall.position = new Vector3(-camWidth - (wallThickness / 2f), 0, 0);
+
+        // SaÄŸ duvarÄ± ekranÄ±n tam saÄŸ kenarÄ±na daya
+        if (rightWall != null)
+            rightWall.position = new Vector3(camWidth + (wallThickness / 2f), 0, 0);
+
+        // Ãœst duvarÄ± ekranÄ±n tam Ã¼stÃ¼ne daya
+        if (topWall != null)
+            topWall.position = new Vector3(0, camHeight + (wallThickness / 2f), 0);
+    }
+    
     private void DeletePreviousBalls()
     {
         foreach (var b in _activeBalls)
@@ -56,11 +87,11 @@ public class LevelManager : MonoBehaviour
 
     public void LevelCleard()
     {
-        // Eski hatalý döngüyü temizledik, gameDirector'a kazanma emrini veriyoruz
+        // Eski hatalï¿½ dï¿½ngï¿½yï¿½ temizledik, gameDirector'a kazanma emrini veriyoruz
         gameDirector.Win();
 
-        // Bölüm kazanýldýðýnda coþkulu zafer sesini tetikliyoruz
-        // 'FindObjectOfType' yerine 'FindFirstObjectByType' yazýyoruz
+        // Bï¿½lï¿½m kazanï¿½ldï¿½ï¿½ï¿½nda coï¿½kulu zafer sesini tetikliyoruz
+        // 'FindObjectOfType' yerine 'FindFirstObjectByType' yazï¿½yoruz
         var audioManager = FindFirstObjectByType<AudioManager>();
         if (audioManager != null && audioManager.levelWinAS != null)
         {

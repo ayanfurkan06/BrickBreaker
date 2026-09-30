@@ -16,19 +16,10 @@ public class CoinManager : MonoBehaviour
 
     private List<Coin> activeCoins = new List<Coin>();
 
-    /*private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.M))
-        {
-            for (global::System.Int32 i = 0; i < 100; i++)
-            {
-                coinCount++;
-                coinUI.UpdateCoinCount(coinCount);
-                audioManager.PlayCoinCollectAS();
-                PlayerPrefs.SetInt("CoinCount", coinCount);
-            }
-        }
-    }*/
+    [Header("Spawn Ayarları")]
+    [Tooltip("Coin'lerin ekran kenarlarından ve üstünden ne kadar içeride doğacağını belirler.")]
+    public float coinPaddingX = 0.5f; 
+    public float coinPaddingY = 1.0f; // Üst kısımdan pay (Skor tablosunun altına denk gelmesi için)
 
     public void StartCoinSpawnCoroutine()
     {
@@ -40,7 +31,19 @@ public class CoinManager : MonoBehaviour
         while (true)
         {
             var spawnTime = Random.Range(3f, 6f);
-            var spawnPos = new Vector3(Random.Range(-2.3f, 2.3f), Random.Range(0,4.5f), 0);
+
+            // 1. Kameranın dinamik boyutlarını hesapla
+            float camHeight = Camera.main.orthographicSize;
+            float camWidth = camHeight * Camera.main.aspect;
+
+            // 2. Taşmayı önlemek için kenarlardan "padding" (pay) kadar içeriyi al
+            float minX = -camWidth + coinPaddingX;
+            float maxX = camWidth - coinPaddingX;
+            float maxY = camHeight - coinPaddingY;
+
+            // 3. Dinamik koordinatlarda doğur
+            var spawnPos = new Vector3(Random.Range(minX, maxX), Random.Range(0, maxY), 0);
+            
             yield return new WaitForSeconds(spawnTime);
             CreateCoinAtPosition(spawnPos);
         }

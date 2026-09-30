@@ -16,6 +16,18 @@ public class Level : MonoBehaviour
     public Tile tilePrefab;
     private List<Tile> _availabelTiles = new List<Tile>();
 
+    [Header("Dinamik Grid (Izgara) Ayarları")]
+    [Tooltip("Yan yana kaç tuğla olacak?")]
+    public int columns = 5; 
+    [Tooltip("Alt alta kaç satır olacak?")]
+    public int rows = 5;
+    [Tooltip("Ekranın sağ ve sol kenarından ne kadar içeride başlasın?")]
+    public float screenMarginX = 0.6f; 
+    [Tooltip("İlk satırın Y eksenindeki başlangıç noktası (Aşağı/Yukarı kaydırmak için)")]
+    public float startYOffset = -0.5f; 
+    [Tooltip("Satırlar arasındaki dikey boşluk (Y Step)")]
+    public float yStep = 1f; 
+
     public void StartLevel(LevelManager levelManager)
     {
         _levelManager = levelManager;
@@ -40,14 +52,29 @@ public class Level : MonoBehaviour
 
     private void GenerateAvailableTiles()
     {
-        var xStep = 1f;
-        var yStep = 1f;
-        for (int i = 0; i < 5; i++)
+        // 1. Ekranın genişliğini ve yüksekliğini kameradan dinamik olarak al
+        float camHeight = Camera.main.orthographicSize;
+        float camWidth = camHeight * Camera.main.aspect;
+
+        // 2. Ekranın sol kenarından margin (pay) kadar içeriden başla
+        float startX = -camWidth + screenMarginX;
+
+        // 3. Kullanılabilir toplam genişliği hesapla (Toplam genişlik eksi sağ/sol paylar)
+        float availableWidth = (camWidth * 2) - (screenMarginX * 2);
+
+        // 4. Tuğlalar arasındaki yatay boşluğu dinamik olarak hesapla (Sütunlara böl)
+        // Eğer tek sütun varsa bölme hatasını önlemek için 1'e bölüyoruz
+        float dynamicXStep = availableWidth / (columns > 1 ? (columns - 1) : 1);
+
+        for (int i = 0; i < rows; i++)
         {
-            for (int j = 0; j < 5; j++)
+            for (int j = 0; j < columns; j++)
             {
                 var newTile = Instantiate(tilePrefab, transform);
-                newTile.transform.position = new Vector3(-2f + xStep * j, -.5f + i * yStep, 0);
+                
+                // Artık xStep ve startX tamamen cihazın ekran genişliğine göre çalışıyor
+                newTile.transform.position = new Vector3(startX + (dynamicXStep * j), startYOffset + (i * yStep), 0);
+                
                 _availabelTiles.Add(newTile);
             }
         }
@@ -76,8 +103,9 @@ public class Level : MonoBehaviour
                 didSpawnTough = true;
             }
 
-                var newBrick = Instantiate(brickPrefab, transform);
-            var xPosRandomizer = Random.Range(-1, 2);
+            var newBrick = Instantiate(brickPrefab, transform);
+            
+            // Seçilen Tile'ın pozisyonuna yerleştir
             newBrick.transform.localPosition = SelectFromAvailableTiles();
 
             if (brickPrefab != indestructableBrickPrefab)
