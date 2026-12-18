@@ -13,6 +13,26 @@ public class GameDirector : MonoBehaviour
 
     public UIManager uIManager;
 
+    private void Awake()
+    {
+        ConfigureFrameRate();
+    }
+
+    private void ConfigureFrameRate()
+    {
+        // targetFrameRate'in çalışması için VSync kapalı olmalı
+        QualitySettings.vSyncCount = 0;
+
+        // Cihazın ekran yenileme hızını al (ör. 60, 90, 120, 144)
+        double refreshRate = Screen.currentResolution.refreshRateRatio.value;
+        int targetFps = refreshRate > 0 ? Mathf.RoundToInt((float)refreshRate) : 60;
+
+        // Bazı cihazlarda 0 veya negatif dönebilirse güvenli bir üst sınır/fallback kullan
+        targetFps = Mathf.Clamp(targetFps, 60, 120);
+
+        Application.targetFrameRate = targetFps;
+    }
+
    /* private void Update()
     {
         if (Input.GetKeyDown(KeyCode.R))
@@ -32,7 +52,7 @@ public class GameDirector : MonoBehaviour
     private void Start()
     {
         LoadPersistanceData();
-        uIManager.GameStarted();        
+        uIManager.GameStarted();
     }
 
     private void LoadPersistanceData()
